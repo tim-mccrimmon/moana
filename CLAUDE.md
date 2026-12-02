@@ -29,9 +29,11 @@ A self-built "Basecamp-lite." Basecamp itself can't be self-hosted, and 37signal
 
 ## Tech Stack
 
-- Cloudflare Workers (app), D1 (structured data), R2 (files)
-- Cloudflare Access for login and per-project gating; identity comes from the Access JWT, no user system of our own
-- Hosted at a subdomain of ohana-tech.com (hostname TBD)
+- Cloudflare Workers (app), D1 (structured data), R2 (files and rendered git docs)
+- Hono with server-rendered JSX + HTMX; static assets only for CSS/JS
+- Cloudflare Access controls who can reach moana at all (email one-time PIN for now); the Worker verifies the `Cf-Access-Jwt-Assertion` header itself
+- Per-project visibility is enforced in the app: a D1 membership table (email → project) checked on every request; no passwords or user accounts of our own
+- Hosted at moana.ohana-tech.com
 - Deploy on push to main (Cloudflare git build or GitHub Action), not manual `wrangler deploy`
 
 ## Architecture
