@@ -1,0 +1,23 @@
+site_name: moana
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  palette:
+    scheme: slate
+    primary: teal
+    accent: cyan
+  features:
+    - navigation.top
+    - search.suggest
+    - content.code.copy
+
+plugins:
+  - search
+  - meta
+
+nav:
+  - Overview: index.md
+  - Roadmap: roadmap.md
+  - Issues: issues.md
